@@ -7,7 +7,9 @@ def predict(theta, d, k):
     difficulty d correctly, when the question has k options.
     Equation 3: P = 1/k + (1 - 1/k) * sigmoid(theta - d)
     """
-    # TODO
+    x = theta - d
+    sigmoid = 1 / (1 + math.exp(-x))   # the negative of x
+    return 1/k + (1 - 1/k) * sigmoid          # what's left after 1/k, in brackets
 
 
 def step_size(n, a=1.0, b=0.05):
@@ -32,3 +34,8 @@ def select_next(theta, unanswered, target=0.75):
     Return None if the list is empty.
     """
     # TODO
+
+
+if __name__ == "__main__":
+    print(predict(0, 0, 4))    # should be 0.625
+    print(predict(-10, 10, 4)) # should be just above 0.2
